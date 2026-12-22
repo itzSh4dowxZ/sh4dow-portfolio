@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTFCard from '../components/CTFCard.astro';
+import { events } from '../content/data';
+const years = [...new Set(events.map(e => e.date.slice(0,4)))].sort().reverse();
+---
+<Layout title="CTFs">
+  <section class="listing">
+    <p class="kicker">02 &nbsp; CTFs</p>
+    <h1>Competition <em>history</em></h1>
+    <div hidden class="filters" role="group" aria-label="Filter competitions by year">
+      <button type="button" value="" aria-pressed="true">All years</button>
+      {years.map(year => <button type="button" value={year} aria-pressed="false">{year}</button>)}
+    </div>
+    <div role="status" class="sr-only"></div>
+    {events.map(event => <CTFCard event={event} />)}
+  </section>
+</Layout>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const cards = document.querySelectorAll<HTMLElement>('article[data-year]');
+  const feedback = document.querySelector('[role=status]')!;
+  filters.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      let count = 0;
+      cards.forEach(card => {
+        card.hidden = !!button.value && card.dataset.year !== button.value;
+        if (!card.hidden) count++;
+      });
+      feedback.textContent = button.textContent + ' — ' + count + (count === 1 ? ' result' : ' results');
+    });
+  }
+</script>

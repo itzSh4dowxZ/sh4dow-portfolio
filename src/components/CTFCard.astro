@@ -1,0 +1,23 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import type { Competition } from '../content/data';
+interface Props { event: Competition }
+const { event } = Astro.props;
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(event.date));
+---
+<article data-year={event.date.slice(0,4)}>
+  <div class="event">
+    <div class="rank"><em>{event.placement}</em>{event.scope}</div>
+    <div>
+      <h2>{event.name}</h2>
+      <time datetime={event.date}>{date}</time>
+      <p>{event.field}</p>
+      <p>{event.team}</p>
+    </div>
+  </div>
+  <footer class="strip evidence">
+    <ExternalLink href={event.coverage}>{event.source}</ExternalLink>
+    <div>{event.leaderboard ? <ExternalLink href={event.leaderboard}>Original leaderboard</ExternalLink> : 'Original leaderboard · Pending'}</div>
+    <div>{event.attachment ? <ExternalLink href={event.attachment}>Sanitized attachment</ExternalLink> : 'Sanitized attachment · Pending'}</div>
+  </footer>
+</article>

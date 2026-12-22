@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { certifications } from '../content/data';
+---
+<Layout title="About">
+  <section class="split about">
+    <div>
+      <p class="kicker">01 &nbsp; About</p>
+      <h1>From coursework<br /> to <em>competition</em></h1>
+    </div>
+    <div>
+      <p>I’m Carlos Ortega, a Cybersecurity Engineering student at UPC. I worked as a pentesting intern at Inleggo from August to December 2026.</p>
+      <p>I focus on web and API security and secure code review. I co-founded Bytreach, formerly RootHunters, where I compete in CTFs.</p>
+    </div>
+  </section>
+  <section class="strip certs">
+    <h2><em>Certifications</em></h2>
+    <ul>{certifications.map(cert => <li>{cert}</li>)}</ul>
+  </section>
+</Layout>

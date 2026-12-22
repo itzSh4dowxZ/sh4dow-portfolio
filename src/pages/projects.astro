@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../content/data';
+---
+<Layout title="Projects">
+  <section class="listing">
+    <p class="kicker">03 &nbsp; Projects</p>
+    <h1>Selected <em>work</em></h1>
+    {projects.map(project => <ProjectCard project={project} />)}
+  </section>
+</Layout>

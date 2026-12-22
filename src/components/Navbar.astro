@@ -1,0 +1,33 @@
+---
+const pages = ['Home', 'About', 'CTFs', 'Projects', 'Contact'];
+---
+<header id="top">
+  <a href="/" class="brand">sh4dowxz</a>
+  <button hidden type="button" aria-controls="links" aria-expanded="false" aria-label="Menu"></button>
+  <nav id="links" aria-label="Main">
+    {pages.map(page => {
+      const path = page === 'Home' ? '/' : '/' + page.toLowerCase() + '/';
+      return <a href={path} aria-current={Astro.url.pathname === path ? 'page' : undefined}>{page}</a>
+    })}
+    <span>Blog · Coming soon</span>
+  </nav>
+</header>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('header button')!;
+  const header = menu.closest('header')!;
+  menu.hidden = false;
+  function toggle(open: boolean) {
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  header.addEventListener('focusout', e => {
+    if (!header.contains(e.relatedTarget as Node | null)) toggle(false);
+  });
+  window.addEventListener('pageshow', () => toggle(false));
+</script>

@@ -1,0 +1,13 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import type { Project } from '../content/data';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<article class="project">
+  <div>
+    <h2>{project.name}</h2>
+    <p>{project.description}</p>
+  </div>
+  <ExternalLink href={project.url} label={'Repository for ' + project.name}>Repository</ExternalLink>
+</article>

@@ -1,0 +1,26 @@
+---
+import Navbar from '../components/Navbar.astro';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-800.css';
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/bodoni-moda/latin-500-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+interface Props { title: string }
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0B0D10" />
+    <meta name="description" content="Carlos Ortega (sh4dowxz) — web and API security, secure code review, CTF results and projects." />
+    <link rel="icon" href="/assets/Shadow-Rojo.png" />
+    <title>{Astro.props.title} | Carlos Ortega · sh4dowxz</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Navbar />
+    <main id="content" tabindex="-1"><slot /></main>
+  </body>
+</html>

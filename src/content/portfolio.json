@@ -1,0 +1,33 @@
+{
+  "profiles": {
+    "GitHub": "https://github.com/itzSh4dowxZ",
+    "LinkedIn": "https://www.linkedin.com/in/cdanielortega"
+  },
+  "certifications": ["HTB CWES", "HTB CJCA", "INE eJPT"],
+  "events": [
+    {
+      "name": "Pwn2Play Open CTF 2026",
+      "date": "2026-05-30",
+      "placement": "2nd",
+      "scope": "Worldwide",
+      "field": "200+ teams from 14 countries",
+      "team": "RootHunters (now Bytreach)",
+      "coverage": "https://noticias.upc.edu.pe/2026/06/11/ciberseguridad-upc-ctf-mundial/",
+      "source": "UPC coverage",
+      "leaderboard": null,
+      "attachment": null
+    }
+  ],
+  "projects": [
+    {
+      "name": "CVE-2024-37032 PoC",
+      "description": "Educational security research in a controlled lab environment.",
+      "url": "https://github.com/itzSh4dowxZ/CVE-2024-37032-PoC"
+    },
+    {
+      "name": "Bookstore inventory",
+      "description": "Inventory management for bookstores built with FastAPI and SQLAlchemy.",
+      "url": "https://github.com/itzSh4dowxZ/gestor-de-inventario-para-librerias"
+    }
+  ]
+}
