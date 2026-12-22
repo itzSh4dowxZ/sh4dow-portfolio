@@ -8,19 +8,19 @@
       "name": "HTB CWES",
       "title": "Certified Web Exploitation Specialist",
       "badge": "cwes.webp",
-      "credential": null
+      "credential": "https://profile.hackthebox.com/profile/019c90d3-963a-71c7-99ea-3e43482edeeb/certificate/HTBCERT-2A137F0C75"
     },
     {
       "name": "HTB CJCA",
       "title": "Certified Junior Cybersecurity Associate",
       "badge": "cjca.webp",
-      "credential": null
+      "credential": "https://profile.hackthebox.com/profile/019c90d3-963a-71c7-99ea-3e43482edeeb/certificate/HTBCERT-942650E34F?view=public"
     },
     {
       "name": "INE eJPTv2",
       "title": "Junior Penetration Tester",
       "badge": "ejpt.svg",
-      "credential": null
+      "credential": "https://certs.ine.com/77c0a011-b4da-4a4c-b1d4-da8a63ca2b65#acc.SUQYaJLO"
     }
   ],
   "events": [
