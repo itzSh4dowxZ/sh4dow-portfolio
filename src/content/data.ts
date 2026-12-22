@@ -5,8 +5,12 @@ const text = z.string().trim().min(1);
 const url = z.url({ protocol: /^https$/ });
 const event = z.object({
   name: text, date: z.iso.date(), placement: text, scope: text,
-  field: text, team: text, coverage: url, source: text,
-  leaderboard: url.nullable(), attachment: url.nullable()
+  endDate: z.iso.date().optional(), category: text.optional(),
+  field: text.optional(), team: text, coverage: url, source: text,
+  certificate: z.object({
+    file: z.string().regex(/^[a-z0-9-]+\.webp$/),
+    alt: text
+  }).nullable()
 });
 const project = z.object({ name: text, description: text, url });
 

@@ -3,21 +3,48 @@ import ExternalLink from './ExternalLink.astro';
 import type { Competition } from '../content/data';
 interface Props { event: Competition }
 const { event } = Astro.props;
-const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(event.date));
+const format = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const certificate = event.certificate;
 ---
 <article data-year={event.date.slice(0,4)}>
   <div class="event">
     <div class="rank"><em>{event.placement}</em>{event.scope}</div>
     <div>
       <h2>{event.name}</h2>
-      <time datetime={event.date}>{date}</time>
-      <p>{event.field}</p>
+      <time datetime={event.date}>{format.format(new Date(event.date))}</time>
+      {event.endDate && <> – <time datetime={event.endDate}>{format.format(new Date(event.endDate))}</time></>}
+      {event.category && <span> · {event.category}</span>}
+      {event.field && <p>{event.field}</p>}
       <p>{event.team}</p>
     </div>
   </div>
   <footer class="strip evidence">
     <ExternalLink href={event.coverage}>{event.source}</ExternalLink>
-    <div>{event.leaderboard ? <ExternalLink href={event.leaderboard}>Original leaderboard</ExternalLink> : 'Original leaderboard · Pending'}</div>
-    <div>{event.attachment ? <ExternalLink href={event.attachment}>Sanitized attachment</ExternalLink> : 'Sanitized attachment · Pending'}</div>
+    {certificate ? (
+      <a class="certificate" href={'/assets/ctfs/' + certificate.file}>
+        <img src={'/assets/ctfs/' + certificate.file} alt={certificate.alt} loading="lazy" />
+        View full certificate
+      </a>
+    ) : <div>Certificate · Pending</div>}
   </footer>
 </article>
+
+<style>
+  .certificate {
+    color: var(--smoke);
+    gap: 1rem;
+  }
+  .certificate img {
+    width: clamp(6rem, 11vw, 10rem);
+    aspect-ratio: 1.42;
+    object-fit: contain;
+  }
+  .certificate:hover {
+    color: var(--rose);
+  }
+  @media (max-width: 47rem) {
+    .evidence .certificate {
+      justify-content: flex-start;
+    }
+  }
+</style>

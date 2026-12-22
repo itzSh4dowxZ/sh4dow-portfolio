@@ -29,12 +29,26 @@
       "date": "2026-05-30",
       "placement": "2nd",
       "scope": "Worldwide",
+      "category": "Online",
       "field": "200+ teams from 14 countries",
       "team": "RootHunters (now Bytreach)",
       "coverage": "https://noticias.upc.edu.pe/2026/06/11/ciberseguridad-upc-ctf-mundial/",
       "source": "UPC coverage",
-      "leaderboard": null,
-      "attachment": null
+      "certificate": {
+        "file": "pwn2play-2026.webp",
+        "alt": "De Montfort University certificate awarding Carlos Ortega second place in Pwn2Play Open CTF 2026 on 30 May 2026."
+      }
+    },
+    {
+      "name": "Cyber Apocalypse CTF 2026: The Salt Crown",
+      "date": "2026-07-24",
+      "endDate": "2026-07-29",
+      "placement": "5th",
+      "scope": "Worldwide",
+      "team": "HXPLOIT UPC",
+      "coverage": "https://www.hackthebox.com/events/cyber-apocalypse-2026",
+      "source": "Official event",
+      "certificate": null
     }
   ],
   "projects": [
