@@ -3,7 +3,26 @@
     "GitHub": "https://github.com/itzSh4dowxZ",
     "LinkedIn": "https://www.linkedin.com/in/cdanielortega"
   },
-  "certifications": ["HTB CWES", "HTB CJCA", "INE eJPT"],
+  "certifications": [
+    {
+      "name": "HTB CWES",
+      "title": "Certified Web Exploitation Specialist",
+      "badge": "cwes.webp",
+      "credential": null
+    },
+    {
+      "name": "HTB CJCA",
+      "title": "Certified Junior Cybersecurity Associate",
+      "badge": "cjca.webp",
+      "credential": null
+    },
+    {
+      "name": "INE eJPTv2",
+      "title": "Junior Penetration Tester",
+      "badge": "ejpt.svg",
+      "credential": null
+    }
+  ],
   "events": [
     {
       "name": "Pwn2Play Open CTF 2026",

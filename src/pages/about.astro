@@ -1,4 +1,5 @@
 ---
+import ExternalLink from '../components/ExternalLink.astro';
 import Layout from '../layouts/Layout.astro';
 import { certifications } from '../content/data';
 ---
@@ -13,8 +14,22 @@ import { certifications } from '../content/data';
       <p>I focus on web and API security and secure code review. I co-founded Bytreach, formerly RootHunters, where I compete in CTFs.</p>
     </div>
   </section>
-  <section class="strip certs">
-    <h2><em>Certifications</em></h2>
-    <ul>{certifications.map(cert => <li>{cert}</li>)}</ul>
+  <section class="strip certs" aria-labelledby="credentials">
+    <h2 id="credentials"><em>Certifications</em></h2>
+    <ul>
+      {certifications.map(({ name, title, badge, credential }) => (
+        <li>
+          <img src={'/assets/certifications/' + badge} width="84" height="84" alt={title} />
+          <div>
+            <strong>{name}</strong>
+            {credential && (
+              <ExternalLink href={credential} label={'View credential for ' + name}>
+                View credential
+              </ExternalLink>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 </Layout>

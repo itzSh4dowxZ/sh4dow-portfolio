@@ -15,7 +15,12 @@ export type Project = z.infer<typeof project>;
 
 export const { profiles, certifications, events, projects } = z.object({
   profiles: z.object({ GitHub: url, LinkedIn: url }),
-  certifications: z.array(text).min(1),
+  certifications: z.array(z.object({
+    name: text,
+    title: text,
+    badge: z.string().regex(/^[a-z0-9-]+\.(webp|svg)$/),
+    credential: url.nullable()
+  })).min(1),
   events: z.array(event).min(1),
   projects: z.array(project).min(1)
 }).parse(data);
