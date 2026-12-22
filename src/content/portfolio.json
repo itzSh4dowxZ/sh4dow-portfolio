@@ -3,19 +3,52 @@
     "GitHub": "https://github.com/itzSh4dowxZ",
     "LinkedIn": "https://www.linkedin.com/in/cdanielortega"
   },
-  "certifications": ["HTB CWES", "HTB CJCA", "INE eJPT"],
+  "certifications": [
+    {
+      "name": "HTB CWES",
+      "title": "Certified Web Exploitation Specialist",
+      "badge": "cwes.webp",
+      "credential": "https://profile.hackthebox.com/profile/019c90d3-963a-71c7-99ea-3e43482edeeb/certificate/HTBCERT-2A137F0C75"
+    },
+    {
+      "name": "HTB CJCA",
+      "title": "Certified Junior Cybersecurity Associate",
+      "badge": "cjca.webp",
+      "credential": "https://profile.hackthebox.com/profile/019c90d3-963a-71c7-99ea-3e43482edeeb/certificate/HTBCERT-942650E34F?view=public"
+    },
+    {
+      "name": "INE eJPTv2",
+      "title": "Junior Penetration Tester",
+      "badge": "ejpt.svg",
+      "credential": "https://certs.ine.com/77c0a011-b4da-4a4c-b1d4-da8a63ca2b65#acc.SUQYaJLO"
+    }
+  ],
   "events": [
     {
       "name": "Pwn2Play Open CTF 2026",
       "date": "2026-05-30",
       "placement": "2nd",
       "scope": "Worldwide",
+      "category": "Online",
       "field": "200+ teams from 14 countries",
       "team": "RootHunters (now Bytreach)",
       "coverage": "https://noticias.upc.edu.pe/2026/06/11/ciberseguridad-upc-ctf-mundial/",
       "source": "UPC coverage",
-      "leaderboard": null,
-      "attachment": null
+      "certificate": {
+        "file": "pwn2play-2026.webp",
+        "alt": "De Montfort University certificate awarding Carlos Ortega second place in Pwn2Play Open CTF 2026 on 30 May 2026."
+      }
+    },
+    {
+      "name": "Cyber Apocalypse CTF 2026: The Salt Crown",
+      "date": "2026-07-24",
+      "endDate": "2026-07-29",
+      "placement": "5th",
+      "scope": "Worldwide",
+      "team": "HXPLOIT UPC",
+      "coverage": "https://www.hackthebox.com/events/cyber-apocalypse-2026",
+      "source": "Official event",
+      "certificate": null
     }
   ],
   "projects": [
