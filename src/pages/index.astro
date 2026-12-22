@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import { events } from '../content/data';
+const featured = events[0];
+---
+<Layout title="Home">
+  <Hero />
+  <aside class="strip result" aria-label="Featured result">
+    <em>{featured.placement}</em>
+    <div><strong>{featured.scope}</strong><span>{featured.name}</span></div>
+    <a href="/ctfs/">View result <span aria-hidden="true">→</span></a>
+  </aside>
+</Layout>

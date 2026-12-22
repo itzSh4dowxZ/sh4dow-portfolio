@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import { profiles } from '../content/data';
+---
+<Layout title="Contact">
+  <section class="split contact">
+    <div>
+      <p class="kicker">04 &nbsp; Contact</p>
+      <h1>Get in <em>touch</em></h1>
+      <p>For opportunities or questions about my work, reach out on LinkedIn.</p>
+    </div>
+    <div class="channels">
+      <ExternalLink href={profiles.LinkedIn}>LinkedIn</ExternalLink>
+      <ExternalLink href={profiles.GitHub}>GitHub</ExternalLink>
+    </div>
+  </section>
+  <section class="strip blog">
+    <em aria-hidden="true">05</em>
+    <h2>Blog</h2>
+    <p>Coming soon on a separate site.</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </section>
+</Layout>

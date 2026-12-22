@@ -1,0 +1,34 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { profiles } from '../content/data';
+---
+<section class="split hero">
+  <div>
+    <p class="kicker">Web &amp; API security</p>
+    <h1>Carlos <em>Ortega</em></h1>
+    <p>UPC student and former pentesting intern. I test web apps and APIs, and review code for security flaws.</p>
+    <div class="socials">
+      {Object.entries(profiles).map(([name, href]) => <ExternalLink href={href}>{name}</ExternalLink>)}
+    </div>
+  </div>
+  <div class="avatar">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/Shadow-Rojo.png" />
+      <img width="192" height="208" src="/assets/Shadow-Rojo.gif" alt="Shadow Rojo, a dark sprite with crimson flames" />
+    </picture>
+    <button hidden type="button" aria-label="Pause animation" title="Pause animation"></button>
+  </div>
+</section>
+<script>
+  const pause = document.querySelector<HTMLButtonElement>('.avatar button')!;
+  const sprite = document.querySelector<HTMLImageElement>('.avatar img')!;
+  const animation = sprite.src;
+  const still = document.querySelector<HTMLSourceElement>('.avatar source')!.srcset;
+  pause.hidden = false;
+  pause.addEventListener('click', () => {
+    const paused = pause.classList.toggle('paused');
+    sprite.src = paused ? still : animation;
+    pause.title = paused ? 'Play animation' : 'Pause animation';
+    pause.setAttribute('aria-label', pause.title);
+  });
+</script>
