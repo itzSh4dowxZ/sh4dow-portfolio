@@ -1,0 +1,54 @@
+/* Keep the resting layout and the reduced-motion experience identical. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(.2, .75, .25, 1);
+  }
+
+  @keyframes rise {
+    from { opacity: .72; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes arrive {
+    from { opacity: .72; transform: translateY(10px) scale(.94); }
+    to { opacity: 1; transform: none; }
+  }
+
+  h1, .hero h1 + p, .socials, main > .strip, .listing article:first-of-type {
+    animation: rise 460ms var(--ease-out) backwards;
+  }
+  .hero h1 + p, .listing article:first-of-type { animation-delay: 70ms; }
+  .socials { animation-delay: 120ms; }
+  main > .strip { animation-delay: 160ms; }
+  .avatar { animation: arrive 580ms var(--ease-out) 90ms backwards; }
+
+  /* Later results follow their own viewport entry, without scroll handlers. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 30%) {
+    .listing article + article {
+      animation: rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+
+  nav a:not([aria-current]) { position: relative; }
+  nav a:not([aria-current])::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 3px;
+    background: var(--crimson);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 200ms var(--ease-out);
+  }
+  nav a:not([aria-current]):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+  a, .filters button { transition: color 160ms, border-color 160ms; }
+  .external svg, .certificate img { transition: transform 220ms var(--ease-out); }
+  .external:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  .certificate:is(:hover, :focus-visible) img { transform: scale(1.05); }
+
+  /* Never delay keyboard users reaching a control. */
+  main :is(article, .strip, .avatar, .socials):focus-within { animation: none; }
+}
