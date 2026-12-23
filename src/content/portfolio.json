@@ -45,10 +45,29 @@
       "endDate": "2026-07-29",
       "placement": "5th",
       "scope": "Worldwide",
-      "team": "HXPLOIT UPC",
+      "field": "6,744 teams",
+      "team": "HxPloit UPC solved 136/136 challenges and scored 69,425 points.",
       "coverage": "https://www.hackthebox.com/events/cyber-apocalypse-2026",
       "source": "Official event",
-      "certificate": null
+      "certificate": {
+        "file": "cyber-apocalypse-2026.webp",
+        "alt": "Hack The Box certificate for Carlos Ortega, whose team HxPloit UPC ranked fifth out of 6,744 teams at Cyber Apocalypse CTF 2026: The Salt Crown."
+      }
+    },
+    {
+      "name": "scriptCTF 2026",
+      "date": "2026-08-08",
+      "endDate": "2026-08-10",
+      "placement": "33rd",
+      "scope": "Top 2.6%",
+      "field": "1,249 teams",
+      "team": "Bytreach",
+      "coverage": "https://ctftime.org/ctf/1318/",
+      "source": "CTFtime series",
+      "certificate": {
+        "file": "scriptctf-2026.webp",
+        "alt": "scriptCTF 2026 certificate for sh4dowxz of Bytreach, ranked 33rd out of 1,249 teams."
+      }
     }
   ],
   "projects": [
