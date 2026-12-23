@@ -49,6 +49,21 @@
       "coverage": "https://www.hackthebox.com/events/cyber-apocalypse-2026",
       "source": "Official event",
       "certificate": null
+    },
+    {
+      "name": "scriptCTF 2026",
+      "date": "2026-08-08",
+      "endDate": "2026-08-10",
+      "placement": "33rd",
+      "scope": "Top 2.6%",
+      "field": "1,249 teams",
+      "team": "Bytreach",
+      "coverage": "https://ctftime.org/ctf/1318/",
+      "source": "CTFtime series",
+      "certificate": {
+        "file": "scriptctf-2026.webp",
+        "alt": "scriptCTF 2026 certificate for sh4dowxz of Bytreach, ranked 33rd out of 1,249 teams."
+      }
     }
   ],
   "projects": [
